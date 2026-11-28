@@ -36,7 +36,8 @@ pub struct OldTvPlugin;
 
 impl Plugin for OldTvPlugin {
     fn build(&self, app: &mut App) {
-        embedded_asset!(app, "old_tv.wgsl");
+        //embedded_asset!(app, "old_tv.wgsl");
+        embedded_asset!(app, "old_tv.wesl");
         app.register_type::<OldTvSettings>().add_plugins((
             // The settings will be a component that lives in the main world but will
             // be extracted to the render world every frame.
@@ -330,7 +331,8 @@ impl FromWorld for OldTvPipeline {
         let sampler = render_device.create_sampler(&SamplerDescriptor::default());
 
         // Get the shader handle.
-        let shader = world.load_asset("embedded://bevy_old_tv_shader/old_tv.wgsl");
+        //let shader = world.load_asset("embedded://bevy_old_tv_shader/old_tv.wgsl");
+        let shader = world.load_asset("embedded://bevy_old_tv_shader/old_tv.wesl");
         let vertex_state = world.resource::<FullscreenShader>().to_vertex_state();
 
         let pipeline_id = world
@@ -356,6 +358,7 @@ impl FromWorld for OldTvPipeline {
                         blend: None,
                         write_mask: ColorWrites::ALL,
                     })],
+                    ..default()
                 }),
                 // All of the following properties are not important for this
                 // effect so just use the default values. This struct doesn't
@@ -384,6 +387,7 @@ impl FromWorld for OldTvPipeline {
 // false positive.
 #[allow(dead_code, unused)]
 #[derive(Component, Default, Clone, Copy, ExtractComponent, ShaderType, Reflect)]
+#[extract_app(RenderApp)]
 pub struct OldTvSettings {
     /// Rounds the corners [0, 1]
     ///
